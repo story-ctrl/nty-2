@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>新闻资讯网页</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: "宋体", sans-serif; background: #fff; color: #333; }
+        a { text-decoration: none; color: #333; }
+        a:hover { color: #c00; }
+
+        /* 容器：使用 Flex 布局实现左右分栏 */
+        .container {
+            width: 900px;
+            margin: 20px auto;
+            display: flex; /* 关键：开启弹性布局 */
+            justify-content: space-between;
+        }
+
+        /* 左侧主新闻区 (占65%) */
+        .main-news {
+	width: 50%;
+	height: 950px;
+}
+
+        /* 右侧热点推荐区 (占30%) */
+        .hot-news {
+	width: 50%;
+	border-left: 1px solid #ddd;
+	padding-left: 20px;
+	height: 950px;
+}
+
+        /* 公共标题样式 */
+        .section-title {
+            border-bottom: 2px solid #333;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* --- 左侧新闻项样式 --- */
+        .news-item {
+            margin-bottom: 25px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 15px;
+        }
+        .news-item h4 { margin: 0 0 10px 0; font-size: 16px; }
+        .news-item .info { font-size: 12px; color: #888; margin-bottom: 10px; }
+
+        /* 图文混排：使用 Flex 让两张图并排，或者图左文右 */
+        /* 根据图示，左侧新闻是：文字在上，下面两张图并排 */
+        .news-images {
+            display: flex;
+            gap: 10px; /* 图片间距 */
+        }
+        .news-images img {
+            width: 48%; /* 两张图各占一半宽度 */
+            height: auto;
+            border: 1px solid #eee;
+        }
+
+        /* --- 右侧热点新闻样式 --- */
+        /* 结构是：图在上，文字在下 */
+        .hot-item {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .hot-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover; /* 保持图片比例裁剪 */
+            margin-bottom: 8px;
+            border: 1px solid #ddd;
+        }
+        .hot-item h4 { font-size: 14px; margin: 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 左侧：3篇新闻 -->
+    <div class="main-news">
+        <div class="section-title">航天新闻</div>
+
+        <!-- 新闻 1 -->
+        <div class="news-item">
+            <h4>神舟系列飞船发射取得圆满成功</h4>
+            <div class="info">来源：央视网 | 作者：nty|时间：2026-04-06</div>
+            <p>这里是新闻的简介内容。神舟系列飞船的成功发射标志着我国航天事业迈上了新的台阶...</p >
+            <div class="news-images"><img src="h1.png" width="1024" height="683"  alt=""/><img src="h2.jpg" width="1024" height="683"  alt=""/></div>
+        </div>
+
+        <!-- 新闻 2 -->
+        <div class="news-item">
+            <h4>空间站建设进入关键阶段</h4>
+            <div class="info">来源：新华社 | 作者：nty| 时间：2026-04-05</div>
+            <p>随着核心舱段的顺利对接，空间站的在轨组装建造工作正在稳步推进...</p >
+            <div class="news-images"><img src="k1.jpg" width="1024" height="683"  alt=""/><img src="k2.jpg" width="1024" height="683"  alt=""/></div>
+        </div>
+
+        <!-- 新闻 3 -->
+        <div class="news-item">
+            <h4>航天员出舱活动圆满完成</h4>
+            <div class="info">来源：人民日报 | 作者：nty| 时间：2026-04-04</div>
+            <p>经过约7小时的出舱活动，航天员顺利完成了预定的各项任务...</p >
+            <div class="news-images"><img src="y1.jpg" width="1024" height="683"  alt=""/><img src="y2.jpg" width="1024" height="683"  alt=""/></div>
+        </div>
+    </div>
+
+    <!-- 右侧：3篇热点新闻 -->
+    <div class="hot-news">
+        <div class="section-title">热点推荐</div>
+
+        <div class="hot-item">
+          <h4>火星探测最新发现<img src="huo.jpg" width="1024" height="800"  alt=""/></h4>
+      </div>
+
+        <div class="hot-item">
+          <h4>国际空间站退役计划<img src="guo.png" width="1024" height="800"  alt=""/></h4>
+      </div>
+
+        <div class="hot-item">
+          <h4>商业航天发射新纪录<img src="lu.png" width="1024" height="800"  alt=""/></h4>
+      </div>
+    </div>
+</div>
+
+</body>
+</html>
